@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nse-fo-orb-scanner
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python start.py
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: UPSTOX_ANALYTICS_TOKEN
+        sync: false # entered in the Render dashboard, never stored in Git
+      - key: TEN_M_START
+        value: "09:15"
